@@ -1,282 +1,171 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>運動用品專賣店</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TariffSolver AI 完整版</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
-  body {
-    margin: 0; font-family: Arial, sans-serif;
-    background-color: #D6E9FF; /* 淡藍 */
-    color: #000; /* 黑字 */
-  }
-  header {
-    background-color: #D6E9FF;
-    padding: 15px 30px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #ccc;
-    position: sticky;
-    top: 0;
-    z-index: 10;
-  }
-  header h1 {
-    margin: 0;
-    font-size: 24px;
-    font-weight: bold;
-  }
-  nav a {
-    color: #000;
-    margin-left: 20px;
-    text-decoration: none;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  nav a:hover, nav a.active {
-    color: #007BFF;
-  }
-  main {
-    max-width: 1000px;
-    margin: 30px auto;
-    padding: 0 20px;
-  }
-  section {
-    display: none;
-  }
-  section.active {
-    display: block;
-  }
-  /* Hero */
-  .hero {
-    text-align: center;
-  }
-  .hero img {
-    max-width: 90%;
-    height: auto;
-    border-radius: 10px;
-    margin-top: 20px;
-  }
-  .hero p {
-    max-width: 600px;
-    margin: 20px auto;
-    font-size: 18px;
-    line-height: 1.5;
-  }
-  /* 產品介紹 */
-  .products {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-around;
-  }
-  .product-card {
-    background: #fff;
-    border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0,0,0,0.1);
-    width: 280px;
-    margin: 15px;
-    padding: 15px;
-    text-align: center;
-    cursor: pointer;
-    transition: transform 0.2s;
-  }
-  .product-card:hover {
-    transform: scale(1.05);
-  }
-  .product-card img {
-    width: 100%;
-    border-radius: 8px;
-  }
-  /* 品牌故事 */
-  .about p {
-    font-size: 18px;
-    line-height: 1.6;
-    background: #e5f0ff;
-    padding: 20px;
-    border-radius: 10px;
-  }
-  /* 最新消息 */
-  .news-list {
-    list-style: none;
-    padding-left: 0;
-  }
-  .news-list li {
-    background: #fff;
-    margin-bottom: 12px;
-    padding: 15px 20px;
-    border-radius: 10px;
-    cursor: pointer;
-    box-shadow: 0 0 6px rgba(0,0,0,0.1);
-  }
-  .news-list li:hover {
-    background: #d6e9ff;
-  }
-  /* 聯絡我們 */
-  .contact form {
-    background: #fff;
-    padding: 20px;
-    border-radius: 10px;
-    max-width: 480px;
-    margin: 0 auto;
-    box-shadow: 0 0 8px rgba(0,0,0,0.1);
-  }
-  .contact label {
-    display: block;
-    margin-bottom: 6px;
-    font-weight: 600;
-  }
-  .contact input, .contact textarea {
-    width: 100%;
-    padding: 8px;
-    margin-bottom: 15px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    font-size: 16px;
-    resize: vertical;
-  }
-  .contact button {
-    background-color: #007BFF;
-    border: none;
-    color: white;
-    padding: 10px 25px;
-    font-size: 16px;
-    border-radius: 6px;
-    cursor: pointer;
-  }
-  .contact button:hover {
-    background-color: #0056b3;
-  }
-  /* Footer */
-  footer {
-    text-align: center;
-    padding: 15px 0;
-    border-top: 1px solid #ccc;
-    margin-top: 40px;
-    font-size: 14px;
-    color: #333;
-  }
-  /* Responsive */
-  @media(max-width: 768px){
-    .products {
-      flex-direction: column;
-      align-items: center;
-    }
-    .product-card {
-      width: 90%;
-    }
-  }
+  body { font-family:sans-serif; background:#f3f6f9; margin:0; padding:0;}
+  header { background:#003366; color:white; padding:20px; text-align:center;}
+  .container { max-width:800px; margin:20px auto; background:white; padding:20px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1);}
+  input, select, button { width:100%; padding:10px; margin-top:10px; border-radius:6px; border:1px solid #ccc; font-size:16px;}
+  button { background:#0073e6; color:white; border:none; cursor:pointer; font-weight:bold;}
+  button:hover { background:#0059b3;}
+  .card { background:#f1f5f9; padding:15px; border-radius:8px; margin-top:15px;}
+  table { width:100%; border-collapse:collapse; margin-top:15px;}
+  th,td { border:1px solid #ccc; padding:8px; text-align:center;}
+  td img { width:30px; height:20px; vertical-align:middle; margin-right:5px;}
 </style>
 </head>
 <body>
 
 <header>
-  <h1>運動用品專賣店</h1>
-  <nav>
-    <a href="#" class="nav-link active" data-target="home">首頁</a>
-    <a href="#" class="nav-link" data-target="products">產品介紹</a>
-    <a href="#" class="nav-link" data-target="about">品牌故事</a>
-    <a href="#" class="nav-link" data-target="news">最新消息</a>
-    <a href="#" class="nav-link" data-target="contact">聯絡我們</a>
-  </nav>
+  <h1>💹 TariffSolver AI</h1>
+  <p>分析關稅對股市影響並提供投資策略</p>
 </header>
 
-<main>
-  <!-- 首頁 -->
-  <section id="home" class="active">
-    <div class="hero">
-      <h2>打造你的專屬運動風格</h2>
-      <p>
-        我們專注提供專業且高品質的運動用品，涵蓋跑鞋、運動服與多樣化運動配件，  
-        助你提升運動表現，享受健康生活。無論你是初學者還是運動達人，這裡都是你的最佳選擇。
-      </p>
-      <img src="https://images.unsplash.com/photo-1526403223031-1e3382090b30?auto=format&fit=crop&w=800&q=80" alt="運動用品">
-    </div>
-  </section>
+<div class="container">
+  <h2>1️⃣ 輸入關稅與產業</h2>
+  <input type="number" id="tariff" placeholder="關稅變化 % (+上升, -下降)">
+  <select id="industry">
+    <option value="all">全部產業</option>
+    <option value="automobile">汽車</option>
+    <option value="semiconductor">半導體</option>
+    <option value="steel">鋼鐵</option>
+    <option value="shipping">航運</option>
+  </select>
+  <button onclick="solve()">分析與策略</button>
+  
+  <div id="result" class="card" style="display:none;"></div>
+  
+  <canvas id="chart"></canvas>
+</div>
 
-  <!-- 產品介紹 -->
-  <section id="products">
-    <h2>產品介紹</h2>
-    <div class="products">
-      <div class="product-card" onclick="alert('專業跑鞋詳情：輕盈舒適，提升跑步表現，適合長跑和馬拉松。')">
-        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=400&q=80" alt="跑鞋">
-        <h3>專業跑鞋</h3>
-        <p>輕盈舒適，提升跑步表現</p>
-      </div>
-      <div class="product-card" onclick="alert('高透氣運動服詳情：吸濕排汗，輕便透氣，適合各種運動。')">
-        <img src="https://images.unsplash.com/photo-1518609878373-06d740f60d8b?auto=format&fit=crop&w=400&q=80" alt="運動服">
-        <h3>高透氣運動服</h3>
-        <p>吸濕排汗，活動自如</p>
-      </div>
-      <div class="product-card" onclick="alert('運動配件詳情：手環、護膝等全方位支援，提升運動安全與舒適度。')">
-        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=400&q=80" alt="運動配件">
-        <h3>運動配件</h3>
-        <p>手環、護膝等全方位支援</p>
-      </div>
-    </div>
-  </section>
+<div class="container">
+  <h2>2️⃣ 歷史關稅案例查詢</h2>
+  <input type="text" id="searchInput" placeholder="輸入產業或國家搜尋...">
+  <label>開始日期：</label>
+  <input type="date" id="startDate">
+  <label>結束日期：</label>
+  <input type="date" id="endDate">
+  <label>排序方式：</label>
+  <select id="sortBy">
+    <option value="date">日期</option>
+    <option value="tariff">關稅幅度</option>
+    <option value="impact">股市影響</option>
+  </select>
+  <button onclick="filterData()">查詢</button>
 
-  <!-- 品牌故事 -->
-  <section id="about" class="about">
-    <h2>品牌故事</h2>
-    <p>我們是一家專注於提供高品質運動用品的專賣店，致力於幫助每一位運動愛好者找到適合自己的裝備。從跑鞋、運動服到各類配件，我們精選來自知名品牌的產品，並提供專業的諮詢服務，讓您在運動中更自信、更舒適。</p>
-  </section>
-
-  <!-- 最新消息 -->
-  <section id="news">
-    <h2>最新消息</h2>
-    <ul class="news-list">
-      <li onclick="alert('2025/10/15 週年慶活動，全館商品85折優惠！')">2025/10/15 週年慶活動，全館商品85折優惠！</li>
-      <li onclick="alert('2025/11/01 新款跑鞋上市，提供專業試穿體驗。')">2025/11/01 新款跑鞋上市，提供專業試穿體驗。</li>
-      <li onclick="alert('2025/12/01 會員專屬折扣，加入會員享更多優惠！')">2025/12/01 會員專屬折扣，加入會員享更多優惠！</li>
-    </ul>
-  </section>
-
-  <!-- 聯絡我們 -->
-  <section id="contact" class="contact">
-    <h2>聯絡我們</h2>
-    <form onsubmit="event.preventDefault(); alert('感謝您的訊息，我們會盡快回覆您！'); this.reset();">
-      <label for="name">姓名</label>
-      <input type="text" id="name" name="name" required placeholder="請輸入您的姓名" />
-
-      <label for="email">電子郵件</label>
-      <input type="email" id="email" name="email" required placeholder="請輸入您的電子郵件" />
-
-      <label for="message">訊息內容</label>
-      <textarea id="message" name="message" rows="5" required placeholder="請輸入您的訊息"></textarea>
-
-      <button type="submit">送出</button>
-    </form>
-  </section>
-</main>
-
-<footer>
-  <p>© 2025 運動用品專賣店 | 聯絡電話: 1234-5678 | Email: info@sportstore.com</p>
-</footer>
+  <table id="dataTable">
+    <thead>
+      <tr>
+        <th>日期</th>
+        <th>國家</th>
+        <th>產業</th>
+        <th>關稅變化(%)</th>
+        <th>股市影響(%)</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</div>
 
 <script>
-  const navLinks = document.querySelectorAll('nav a');
-  const sections = document.querySelectorAll('main section');
+  // 歷史資料（加上國旗圖片）
+  const historyData = [
+    {date:'2025-01-15', country:'美國', industry:'汽車', tariff:10, impact:-3, img:'https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg'},
+    {date:'2025-02-20', country:'中國', industry:'半導體', tariff:5, impact:-2, img:'https://upload.wikimedia.org/wikipedia/commons/f/f7/Flag_of_the_People%27s_Republic_of_China.svg'},
+    {date:'2025-03-10', country:'德國', industry:'鋼鐵', tariff:-5, impact:2, img:'https://upload.wikimedia.org/wikipedia/en/b/ba/Flag_of_Germany.svg'},
+    {date:'2025-04-05', country:'日本', industry:'電子', tariff:8, impact:-1.5, img:'https://upload.wikimedia.org/wikipedia/en/9/9e/Flag_of_Japan.svg'},
+    {date:'2025-05-12', country:'韓國', industry:'航運', tariff:-3, impact:1, img:'https://upload.wikimedia.org/wikipedia/commons/0/09/Flag_of_South_Korea.svg'}
+  ];
 
-  navLinks.forEach(link => {
-    link.addEventListener('click', e => {
-      e.preventDefault();
-      const targetId = link.getAttribute('data-target');
+  // AI分析函數
+  function solve(){
+    const tariff = parseFloat(document.getElementById('tariff').value);
+    const industry = document.getElementById('industry').value;
+    const result = document.getElementById('result');
+    if(isNaN(tariff)){ result.style.display='block'; result.innerHTML='⚠️ 請輸入數字'; return;}
 
-      // 切換 active 導航
-      navLinks.forEach(nav => nav.classList.remove('active'));
-      link.classList.add('active');
+    let message="", advice="", risk="", trend=[];
 
-      // 顯示對應 section
-      sections.forEach(sec => {
-        if (sec.id === targetId) {
-          sec.classList.add('active');
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        } else {
-          sec.classList.remove('active');
-        }
-      });
+    if(tariff>0){
+      message = `📉 關稅上升 ${tariff}% 可能導致企業成本上升、股市短期可能下跌。`;
+      advice = "✅ 投資策略：減少出口導向股票，增加內需、防禦型股票持股";
+      risk = "⚠️ 風險提示：股市波動大，建議分散投資或使用ETF/期貨避險";
+      trend=[100,98,95,93,92,94];
+    } else if(tariff<0){
+      message = `📈 關稅下降 ${Math.abs(tariff)}% 可能促進貿易與企業獲利，股市可能上升。`;
+      advice = "✅ 投資策略：增加出口導向股票持股";
+      risk = "⚠️ 風險提示：仍需觀察國際需求波動";
+      trend=[100,102,105,108,112,115];
+    } else{
+      message = "🔹 關稅未變，市場維持穩定";
+      advice = "✅ 投資策略：觀察產業與市場動態";
+      risk="";
+      trend=[100,100,100,101,100,101];
+    }
+
+    if(industry!=="all"){ message+=`<br>🏭 專注產業：${industry}`; }
+
+    result.style.display='block';
+    result.innerHTML=`<strong>分析結果：</strong><br>${message}<br><strong>建議策略：</strong>${advice}<br>${risk}`;
+
+    // 更新圖表
+    const ctx = document.getElementById('chart');
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['Day1','Day2','Day3','Day4','Day5','Day6'],
+        datasets:[{
+          label:'模擬股價走勢',
+          data: trend,
+          borderColor:'#0073e6',
+          borderWidth:3,
+          fill:false,
+          tension:0.2
+        }]
+      },
+      options: { scales:{y:{beginAtZero:false}}, plugins:{legend:{display:true}} }
     });
-  });
+  }
+
+  // 歷史資料查詢
+  function filterData(){
+    const keyword = document.getElementById('searchInput').value.toLowerCase();
+    const start = document.getElementById('startDate').value;
+    const end = document.getElementById('endDate').value;
+    const sortBy = document.getElementById('sortBy').value;
+
+    let filtered = historyData.filter(item=>{
+      const matchKeyword = !keyword || item.country.toLowerCase().includes(keyword) || item.industry.toLowerCase().includes(keyword);
+      const matchStart = !start || item.date >= start;
+      const matchEnd = !end || item.date <= end;
+      return matchKeyword && matchStart && matchEnd;
+    });
+
+    filtered.sort((a,b)=>{
+      if(sortBy==='date') return new Date(a.date)-new Date(b.date);
+      if(sortBy==='tariff') return b.tariff - a.tariff;
+      if(sortBy==='impact') return b.impact - a.impact;
+    });
+
+    const tbody = document.querySelector('#dataTable tbody');
+    tbody.innerHTML = '';
+    filtered.forEach(item=>{
+      tbody.innerHTML += `<tr>
+        <td>${item.date}</td>
+        <td><img src="${item.img}" alt="${item.country}"> ${item.country}</td>
+        <td>${item.industry}</td>
+        <td>${item.tariff}</td>
+        <td>${item.impact}</td>
+      </tr>`;
+    });
+  }
+
+  // DOM 載入完成後初始化表格
+  document.addEventListener('DOMContentLoaded', filterData);
 </script>
 
 </body>
